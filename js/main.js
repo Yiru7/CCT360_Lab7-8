@@ -81,3 +81,31 @@ function cardHTML(item) {
 
 const tourList = document.querySelector("#tourList");
 tourList.innerHTML = items.map(cardHTML).join("");
+
+
+// Select the saved counter
+const savedCount = document.querySelector("#savedCount");
+let savedTotal = 0;
+
+// Handle save and unsave with one event listener
+tourList.addEventListener("click", (event) => {
+    const button = event.target.closest(".save-btn");
+
+    if (button === null) {
+        return;
+    }
+
+    const isSaved = button.classList.toggle("is-saved");
+
+    if (isSaved === true) {
+        button.textContent = "Saved";
+        button.setAttribute("aria-pressed", "true");
+        savedTotal = savedTotal + 1;
+    } else {
+        button.textContent = "Save";
+        button.setAttribute("aria-pressed", "false");
+        savedTotal = savedTotal - 1;
+    }
+
+    savedCount.textContent = savedTotal;
+});
